@@ -48,7 +48,8 @@ class ModelService:
         image_array = np.expand_dims(image_array, axis=0)
         
         # Preprocess for MobileNetV2 (scale to [-1, 1])
-        image_array = tf.keras.applications.mobilenet_v2.preprocess_input(image_array)
+        image_array = image_array.astype('float32')
+        image_array = (image_array / 127.5) - 1.0
         
         return image_array
     
