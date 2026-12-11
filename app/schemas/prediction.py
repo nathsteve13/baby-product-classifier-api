@@ -1,5 +1,6 @@
-from pydantic import BaseModel
-from typing import Optional, Dict
+from typing import Dict
+
+from pydantic import BaseModel, ConfigDict
 
 
 class PredictionResponse(BaseModel):
@@ -7,19 +8,14 @@ class PredictionResponse(BaseModel):
     filename: str
     prediction: str
     confidence: float
-    all_predictions: Optional[Dict[str, float]] = None
-    
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "success": True,
-                "filename": "test_image.jpg",
-                "prediction": "class_name",
-                "confidence": 0.95,
-                "all_predictions": {
-                    "class_1": 0.95,
-                    "class_2": 0.03,
-                    "class_3": 0.02
-                }
-            }
+    all_predictions: Dict[str, float]
+
+    model_config = ConfigDict(json_schema_extra={
+        "example": {
+            "success": True,
+            "filename": "red-hat.jpg",
+            "prediction": "hat",
+            "confidence": 0.93,
+            "all_predictions": {"hat": 0.93, "backpack": 0.04, "shoes": 0.03},
         }
+    })
