@@ -2,7 +2,7 @@
 
 A REST API that takes a photo of a baby product and returns its category. It is built with FastAPI and serves a MobileNetV2 model that I fine-tuned on 11 product categories.
 
-This is part of my final project (tugas akhir) at Universitas Surabaya. The main model research (a hybrid autoencoder + CNN) is in [baby-product-classifier](https://github.com/nathsteve13/baby-product-classifier).
+This is part of my final-year thesis project at Universitas Surabaya. The main model research (a hybrid autoencoder + CNN) is in [baby-product-classifier](https://github.com/nathsteve13/baby-product-classifier).
 
 [![tests](https://github.com/nathsteve13/baby-product-classifier-api/actions/workflows/tests.yml/badge.svg)](https://github.com/nathsteve13/baby-product-classifier-api/actions/workflows/tests.yml)
 
